@@ -1,204 +1,188 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b2118">
-<meta name="description" content="UTKARSH by Team MindForge — solar-powered plant health monitoring and need-based irrigation for smarter agriculture.">
-<title>UTKARSH | Powering Smarter Agriculture</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Delhi Air · Live 3D Digital Twin</title>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--bg:#f5f7ef;--ink:#14251b;--muted:#657368;--green:#245c3e;--lime:#c8ef75;--dark:#0b2118;--line:#dce5d9;--white:#fff;--radius:24px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
-nav{height:78px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:rgba(245,247,239,.91);backdrop-filter:blur(16px);border-bottom:1px solid rgba(20,37,27,.08)}
-.brand{display:flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.06em}.brand-mark{width:38px;height:38px;border-radius:13px;background:var(--dark);display:grid;place-items:center;color:var(--lime);font-size:22px}.brand small{display:block;font:600 9px 'DM Sans';letter-spacing:.18em;color:var(--muted);margin-top:2px}
-.navlinks{display:flex;gap:27px;align-items:center;font-size:13px;font-weight:600;color:#526257}.navlinks a:hover{color:var(--green)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:999px;background:var(--dark);color:white;font-weight:700;font-size:13px;border:1px solid var(--dark);transition:.2s}.nav-cta:hover,.btn:hover{background:var(--green);transform:translateY(-2px)}.btn.light{background:var(--lime);border-color:var(--lime);color:var(--dark)}.btn.outline{background:transparent;color:white;border-color:#ffffff55}.menu{display:none;background:none;border:0;font-size:25px}
-.hero{background:var(--dark);color:white;overflow:hidden;position:relative;padding:95px 0 86px}.hero:before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;border:1px solid #ffffff12;right:-90px;top:-210px;box-shadow:0 0 0 65px #ffffff08,0 0 0 130px #ffffff05}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:45px;align-items:center;position:relative}.eyebrow{font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:#a8c6a9;font-weight:700;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";height:1px;width:27px;background:var(--lime)}h1,h2,h3{font-family:Manrope,sans-serif}h1{font-size:clamp(48px,6.3vw,82px);line-height:.99;letter-spacing:-.065em;margin:23px 0 24px;max-width:700px}h1 em{font-style:normal;color:var(--lime)}.hero p{color:#c0cec3;line-height:1.8;font-size:16px;max-width:540px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.hero-note{font-size:11px;color:#91a699;margin-top:30px;letter-spacing:.04em}
-.visual{min-height:420px;position:relative;display:grid;place-items:center}.orbit{width:min(390px,90%);aspect-ratio:1;border:1px solid #ffffff26;border-radius:50%;display:grid;place-items:center;position:relative}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%}.orbit:before{inset:35px}.orbit:after{inset:75px}.plant{font-size:150px;filter:drop-shadow(0 20px 25px #0006);z-index:2}.sun{position:absolute;top:26px;right:43px;width:74px;height:74px;border-radius:50%;background:var(--lime);box-shadow:0 0 70px #c8ef7570}.orbit-tag{position:absolute;z-index:3;background:#17392a;border:1px solid #ffffff24;padding:11px 14px;border-radius:14px;font-size:11px;color:#e9f4e9;box-shadow:0 12px 35px #0003}.orbit-tag b{display:block;color:var(--lime);font-size:13px;margin-bottom:3px}.tag-a{left:-16px;top:90px}.tag-b{right:-20px;bottom:93px}.tag-c{left:12px;bottom:24px}
-.metrics{background:#fff;border-bottom:1px solid var(--line)}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:27px 0}.metric{padding:5px 24px;border-right:1px solid var(--line)}.metric:first-child{padding-left:0}.metric:last-child{border:0}.metric strong{font:800 24px Manrope;color:var(--green);display:block}.metric span{font-size:11px;color:var(--muted)}
-section{padding:100px 0}.section-head{max-width:650px;margin-bottom:44px}.kicker{color:var(--green);font-size:11px;letter-spacing:.17em;text-transform:uppercase;font-weight:800}.section-head h2{font-size:clamp(32px,4vw,49px);line-height:1.08;letter-spacing:-.05em;margin:13px 0}.section-head p{color:var(--muted);line-height:1.8;margin:0}.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.problem-card{background:#fff;padding:29px;border-radius:var(--radius);border:1px solid var(--line);min-height:190px}.num{font:800 12px Manrope;color:#8a9a8b}.problem-card h3{font-size:20px;margin:23px 0 9px}.problem-card p{font-size:13px;color:var(--muted);line-height:1.75;margin:0}.insight{margin-top:18px;padding:25px 29px;border-radius:var(--radius);background:#e6efdF;display:flex;justify-content:space-between;align-items:center;gap:20px}.insight strong{font:700 18px Manrope;max-width:600px}.insight span{color:var(--green);font-size:12px;font-weight:700}
-.solution{background:#eaf0e5}.solution-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px;align-items:center}.solution-art{background:var(--dark);border-radius:30px;min-height:420px;display:grid;place-items:center;position:relative;overflow:hidden}.solution-art:before{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff28;border-radius:50%;box-shadow:0 0 0 45px #ffffff09,0 0 0 90px #ffffff06}.solution-art .big-leaf{font-size:130px;z-index:1}.solar-chip{position:absolute;bottom:26px;left:25px;background:#ffffff13;border:1px solid #ffffff22;border-radius:13px;padding:12px 15px;color:#dcebdc;font-size:11px}.features{display:grid;gap:13px}.feature{display:grid;grid-template-columns:43px 1fr;gap:15px;padding:17px 0;border-bottom:1px solid #d4dfd1}.feature-icon{width:40px;height:40px;border-radius:13px;background:#d5e7c9;display:grid;place-items:center;font-size:18px}.feature h3{font-size:16px;margin:1px 0 5px}.feature p{font-size:12px;color:var(--muted);line-height:1.65;margin:0}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;min-height:185px}.step .n{font:800 11px Manrope;color:var(--green);letter-spacing:.1em}.step h3{font-size:18px;margin:17px 0 8px}.step p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}.note{margin-top:18px;color:var(--muted);font-size:11px;line-height:1.7;padding:15px 18px;border-left:3px solid #9fc66d;background:#edf2e8}
-.ai-band{background:var(--dark);color:white;padding:70px 0}.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.ai-band h2{font-size:clamp(30px,4vw,45px);letter-spacing:-.05em;line-height:1.1;margin:13px 0}.ai-band p{color:#b9cbbd;line-height:1.8;font-size:13px}.ai-points{display:grid;gap:12px}.ai-point{border:1px solid #ffffff20;background:#ffffff08;padding:17px 19px;border-radius:15px}.ai-point b{color:var(--lime);font:700 14px Manrope}.ai-point span{display:block;color:#b9cbbd;font-size:11px;margin-top:5px;line-height:1.6}
-.prototype{background:#fff}.prototype-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.proto-card{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:25px}.proto-card h3{font-size:18px;margin:0 0 17px}.proto-card ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}.proto-card li{font-size:13px;color:#536257;display:flex;gap:10px;line-height:1.5}.proto-card li:before{content:"✓";color:var(--green);font-weight:800}
-.business{background:#eaf0e5}.business-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.business-card{background:#fff;border:1px solid var(--line);padding:24px;border-radius:20px}.business-card .symbol{font-size:23px}.business-card h3{font-size:17px;margin:15px 0 7px}.business-card p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}.price-panel{margin-top:20px;background:var(--dark);color:white;border-radius:24px;padding:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.price-panel strong{display:block;font:800 30px Manrope;color:var(--lime)}.price-panel span{font-size:11px;color:#bdcdbf;line-height:1.6}.price-caveat{font-size:11px;color:#d4e0d4;margin-top:15px;line-height:1.6}
-.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.funding{background:#fff}.funding-panel{background:var(--dark);color:white;border-radius:26px;padding:34px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}.funding-kicker{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:#a8c6a9;font-weight:800}.funding-panel h3{font-size:clamp(27px,3.3vw,39px);line-height:1.1;letter-spacing:-.045em;margin:12px 0;color:white}.funding-panel p{font-size:13px;line-height:1.75;color:#bdcdbf;margin:0}.funding-ask{background:#17392a;border:1px solid #ffffff24;border-radius:20px;padding:25px}.funding-ask .amount{font:800 clamp(34px,4vw,48px) Manrope;color:var(--lime);letter-spacing:-.05em}.funding-ask .equity{font:800 24px Manrope;color:white;margin-top:4px}.funding-ask .caption{font-size:11px;color:#bdcdbf;margin-top:4px}.valuation-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.valuation-item{padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}.valuation-item span{display:block;font-size:11px;color:var(--muted);margin-bottom:7px}.valuation-item strong{font:800 22px Manrope;color:var(--green)}.funding-note{margin-top:16px;color:var(--muted);font-size:11px;line-height:1.7}
-.sdg{border:1px solid var(--line);border-radius:20px;padding:23px;background:#fff}.sdg .sdg-no{font:800 12px Manrope;color:var(--green)}.sdg h3{font-size:17px;margin:12px 0 6px}.sdg p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
-.cta{padding:85px 0;background:var(--dark);color:white}.cta-box{display:flex;justify-content:space-between;align-items:center;gap:35px}.cta h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.05em;line-height:1.08;margin:13px 0}.cta p{color:#b9cbbd;line-height:1.7;font-size:13px;max-width:570px}.footer{background:#07170f;color:#a9b9ac;padding:26px 0;font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer strong{color:white;letter-spacing:.1em}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
-
-.cost-table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:20px}
-.cost-table{width:100%;border-collapse:collapse;min-width:720px;text-align:left}
-.cost-table th{background:#f0f4eb;color:var(--green);font:800 12px Manrope;letter-spacing:.04em;padding:17px 18px}
-.cost-table td{padding:15px 18px;border-top:1px solid var(--line);font-size:12px;line-height:1.65;color:#536257;vertical-align:top}
-.cost-table td:first-child{font-weight:700;color:var(--ink);width:27%}
-.cost-table td:nth-child(2){font-weight:800;color:var(--green);white-space:nowrap;width:15%;font-variant-numeric:tabular-nums}
-.cost-table tfoot td{background:#e6efdf;color:var(--dark);font-weight:800;font-size:14px}
-.quantity-explainer{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}
-.quantity-explainer h3{font-size:23px;margin:10px 0}
-.quantity-explainer p,.quantity-explainer li{font-size:13px;line-height:1.8;color:var(--muted)}
-.quantity-explainer ul{padding-left:20px;margin-bottom:0}
-\n@media(max-width:850px){.funding-panel{grid-template-columns:1fr}.valuation-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:850px){.navlinks{display:none;position:absolute;top:77px;left:0;right:0;background:var(--bg);padding:20px 24px 25px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero-grid,.solution-grid,.ai-grid{grid-template-columns:1fr}.hero{padding:70px 0 55px}.visual{min-height:340px}.solution-art{min-height:300px}.metric-grid{grid-template-columns:repeat(2,1fr);gap:18px}.metric:nth-child(2){border:0}.metric:nth-child(3){padding-left:0}.steps{grid-template-columns:repeat(2,1fr)}.business-grid,.impact-grid{grid-template-columns:1fr 1fr}.cta-box{align-items:flex-start;flex-direction:column}}
-@media(max-width:560px){.wrap{width:min(100% - 32px,1160px)}nav{height:68px}.navlinks{top:67px}.hero{padding:58px 0 45px}h1{font-size:51px}.hero p{font-size:14px}.visual{min-height:290px}.orbit{width:280px}.plant{font-size:112px}.sun{width:55px;height:55px}.orbit-tag{font-size:9px;padding:9px 10px}.tag-a{left:-20px}.tag-b{right:-22px}.metric{padding:5px 13px}.metric strong{font-size:21px}section{padding:72px 0}.problem-grid,.steps,.prototype-grid,.business-grid,.impact-grid{grid-template-columns:1fr}.insight{align-items:flex-start;flex-direction:column}.price-panel{grid-template-columns:1fr;padding:25px}.price-panel strong{font-size:27px}.footer-inner{align-items:flex-start;flex-direction:column}.cta{padding:70px 0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
-</style>
-</head>
-<body>
-<nav>
- <div class="wrap" style="display:flex;align-items:center;justify-content:space-between">
-  <a class="brand" href="#home"><span class="brand-mark">✳</span><span>UTKARSH<small>TEAM MINDFORGE</small></span></a>
-  <div class="navlinks" id="navlinks"><a href="#problem">The challenge</a><a href="#solution">Our solution</a><a href="#technology">Technology</a><a href="#business">Per-acre cost</a><a href="#funding">Investment</a><a href="#impact">Impact</a></div>
-  <a class="nav-cta" href="#connect">Partner with us ↗</a><button class="menu" id="menu" aria-label="Toggle navigation">☰</button>
- </div>
-</nav>
-<main>
-<section class="hero" id="home">
- <div class="wrap hero-grid">
-  <div class="reveal">
-   <div class="eyebrow">Agri-tech · Solar · Smart irrigation</div>
-   <h1>Grow with<br><em>intelligence.</em></h1>
-   <p>Meet UTKARSH — a plant-health monitoring and need-based irrigation system designed to help growers understand what their plants actually need.</p>
-   <div class="hero-actions"><a class="btn light" href="#solution">Explore UTKARSH <span>↗</span></a><a class="btn outline" href="#technology">See how it works</a></div>
-   <div class="hero-note">TEAM MINDFORGE &nbsp;·&nbsp; RUKMINI DEVI PUBLIC SCHOOL &nbsp;·&nbsp; DELHI, INDIA</div>
-  </div>
-  <div class="visual reveal" aria-label="Illustration of a growing plant with solar-powered monitoring">
-   <div class="orbit"><div class="sun"></div><div class="plant">🌱</div>
-    <div class="orbit-tag tag-a"><b>PLANT FIRST</b>Monitor water movement</div>
-    <div class="orbit-tag tag-b"><b>SMART RESPONSE</b>Need-based irrigation</div>
-    <div class="orbit-tag tag-c"><b>POWERED BY SUN</b>Solar-supported design</div>
-   </div>
-  </div>
- </div>
-</section>
-<div class="metrics"><div class="wrap metric-grid">
- <div class="metric"><strong>Plant-informed</strong><span>Monitoring approach</span></div>
- <div class="metric"><strong>Solar-powered</strong><span>Designed for sustainable operation</span></div>
- <div class="metric"><strong>₹66,875</strong><span>Target deployment cost per acre</span></div>
- <div class="metric"><strong>25 units</strong><span>In estimated per-acre deployment</span></div>
-</div></div>
-<section id="problem"><div class="wrap">
- <div class="section-head reveal"><div class="kicker">01 / The challenge</div><h2>Farmers need more than a watering schedule.</h2><p>Soil appearance and fixed timings do not always reveal a plant's actual water requirements or internal water movement.</p></div>
- <div class="problem-grid">
-  <article class="problem-card reveal"><div class="num">01 — LIMITED VISIBILITY</div><h3>What is happening inside the plant?</h3><p>Growers may not have real-time information about plant water uptake and early signs of water stress.</p></article>
-  <article class="problem-card reveal"><div class="num">02 — INEFFICIENT IRRIGATION</div><h3>Fixed schedules miss changing needs.</h3><p>Watering by routine rather than measured conditions can lead to unnecessary watering or delayed irrigation.</p></article>
-  <article class="problem-card reveal"><div class="num">03 — RESOURCE PRESSURE</div><h3>Every resource matters.</h3><p>Water and land constraints make precise crop management especially important in dense urban regions.</p></article>
-  <article class="problem-card reveal"><div class="num">04 — ACCESSIBILITY</div><h3>Advanced monitoring should be approachable.</h3><p>Small-scale farmers and urban growers may not have access to advanced plant-monitoring technologies.</p></article>
- </div>
- <div class="insight reveal"><strong>The opportunity: move from schedule-based watering to plant-informed irrigation.</strong><span>THAT'S WHERE UTKARSH BEGINS ↗</span></div>
-</div></section>
-<section class="solution" id="solution"><div class="wrap solution-grid">
- <div class="solution-art reveal"><div class="big-leaf">🌿</div><div class="solar-chip">☀ &nbsp; Solar-supported power system</div></div>
- <div class="reveal"><div class="section-head" style="margin-bottom:25px"><div class="kicker">02 / Our solution</div><h2>Understand the plant. Then respond.</h2><p>UTKARSH combines plant-level sensing, soil monitoring and automated irrigation in one solar-powered concept.</p></div>
-  <div class="features">
-   <div class="feature"><div class="feature-icon">〰️</div><div><h3>Sap-flow-based plant monitoring</h3><p>Adds a signal about water movement within the plant, alongside soil conditions.</p></div></div>
-   <div class="feature"><div class="feature-icon">💧</div><div><h3>Need-based irrigation</h3><p>Sensor readings are compared with preset thresholds to help trigger irrigation when required.</p></div></div>
-   <div class="feature"><div class="feature-icon">☀️</div><div><h3>Solar-supported operation</h3><p>A solar panel with a tracker supports the system's power supply.</p></div></div>
-   <div class="feature"><div class="feature-icon">📊</div><div><h3>Clear plant-health indication</h3><p>An LED bar graph makes the system's current health indication easier to understand.</p></div></div>
-  </div>
- </div>
-</div></section>
-<section id="technology"><div class="wrap">
- <div class="section-head reveal"><div class="kicker">03 / Technology</div><h2>From sensor readings to irrigation action.</h2><p>The current prototype architecture connects sensing, processing, indication and an automatic irrigation response.</p></div>
- <div class="steps">
-  <article class="step reveal"><div class="n">STEP 01</div><h3>Measure</h3><p>Sap-flow-based sensing, soil moisture and other parameter sensors collect readings.</p></article>
-  <article class="step reveal"><div class="n">STEP 02</div><h3>Process</h3><p>An Arduino receives and processes the sensor data.</p></article>
-  <article class="step reveal"><div class="n">STEP 03</div><h3>Evaluate</h3><p>Readings are compared with preset thresholds to indicate plant condition.</p></article>
-  <article class="step reveal"><div class="n">STEP 04</div><h3>Display</h3><p>An LED bar graph communicates the current health indication.</p></article>
-  <article class="step reveal"><div class="n">STEP 05</div><h3>Respond</h3><p>The irrigation mechanism activates when the system indicates a need.</p></article>
-  <article class="step reveal"><div class="n">STEP 06</div><h3>Power</h3><p>A solar panel with tracker supports the system's power supply.</p></article>
- </div>
- <div class="note reveal"><b>Electronics note:</b> The BC547 transistor is used in the prototype to amplify the xylem-related signal.</div>
-</div></section>
-<section class="ai-band"><div class="wrap ai-grid">
- <div class="reveal"><div class="eyebrow">04 / Intelligence layer</div><h2>Making plant data more meaningful.</h2><p>AI is a proposed analysis and prediction layer for UTKARSH. Its capabilities will need to be developed and validated using labelled field data and expert observations.</p></div>
- <div class="ai-points reveal">
-  <div class="ai-point"><b>01 &nbsp; Analyse patterns</b><span>Study plant and soil readings over time to identify patterns associated with water stress.</span></div>
-  <div class="ai-point"><b>02 &nbsp; Flag early stress</b><span>Explore alerts when readings move outside expected ranges.</span></div>
-  <div class="ai-point"><b>03 &nbsp; Improve decisions</b><span>Use accumulated data to support irrigation timing and plant-health trend analysis.</span></div>
- </div>
-</div></section>
-<section class="prototype" id="prototype"><div class="wrap">
- <div class="section-head reveal"><div class="kicker">05 / The prototype</div><h2>A practical concept built with accessible components.</h2><p>UTKARSH brings together electronics, plant monitoring and irrigation control in a student-built prototype.</p></div>
- <div class="prototype-grid">
-  <div class="proto-card reveal"><h3>Controller & sensing</h3><ul><li>Arduino processing unit</li><li>Sap-flow-based plant sensor</li><li>Soil moisture and other parameter sensors</li></ul></div>
-  <div class="proto-card reveal"><h3>Signal & display</h3><ul><li>BC547 transistor for signal amplification</li><li>LED bar-graph health indication</li><li>Preset threshold-based evaluation</li></ul></div>
-  <div class="proto-card reveal"><h3>Irrigation & power</h3><ul><li>Automatic irrigation activation</li><li>Solar panel with tracker</li><li>Integrated system operation</li></ul></div>
-  <div class="proto-card reveal"><h3>Next validation priorities</h3><ul><li>Repeatability and sensor calibration</li><li>Irrigation response and reliability</li><li>Crop-specific thresholds and field trials</li></ul></div>
- </div>
-</div></section>
-<section class="business" id="business"><div class="wrap">
- <div class="section-head reveal"><div class="kicker">06 / Per-acre deployment plan</div><h2>What it takes to equip one acre.</h2><p>The following target budget estimates the components, integration and installation planned for a one-acre UTKARSH deployment.</p></div>
- <div class="cost-table-wrap reveal">
-  <table class="cost-table">
-   <thead><tr><th>Component</th><th>Target cost</th><th>What it does</th></tr></thead>
-   <tbody>
-    <tr><td>25 capacitive sensors</td><td>₹1,125</td><td>Measure soil moisture at different locations in the field.</td></tr>
-    <tr><td>5 sap sensors</td><td>₹750</td><td>Monitor water movement inside plants to understand their water requirements.</td></tr>
-    <tr><td>5 solar tracking mechanisms</td><td>₹20,000</td><td>Adjust solar panels towards sunlight to improve energy collection.</td></tr>
-    <tr><td>2 HP surface pump</td><td>₹12,000</td><td>Pumps water from a water source to the agricultural field.</td></tr>
-    <tr><td>Hybrid pump controller/drive</td><td>₹12,000</td><td>Controls the pump and manages its power supply.</td></tr>
-    <tr><td>Central controller</td><td>₹1,500</td><td>Acts as the main control unit that receives sensor data and makes decisions.</td></tr>
-    <tr><td>Multiplexing and interface electronics</td><td>₹2,000</td><td>Allows multiple sensors to communicate with the central controller.</td></tr>
-    <tr><td>Wiring and connectors</td><td>₹2,500</td><td>Connect all sensors, controllers, solar mechanisms and pump systems.</td></tr>
-    <tr><td>Weatherproof enclosures</td><td>₹2,000</td><td>Protect electronic components from rain, dust and moisture.</td></tr>
-    <tr><td>Pump automation and protection</td><td>₹3,000</td><td>Automates pump operation and provides protection against electrical faults.</td></tr>
-    <tr><td>Assembly and calibration</td><td>₹3,000</td><td>Covers assembling the system and setting up sensors for accurate readings.</td></tr>
-    <tr><td>Installation</td><td>₹3,000</td><td>Covers installing the complete system in the field.</td></tr>
-    <tr><td>Contingency</td><td>₹4,000</td><td>Extra budget for unexpected expenses or small additional components.</td></tr>
-   </tbody>
-   <tfoot><tr><td>Total target cost per acre</td><td>₹66,875</td><td>Complete planned deployment budget</td></tr></tfoot>
-  </table>
- </div>
- <div class="quantity-explainer reveal">
-  <div class="kicker">02 / Quantity rationale</div>
-  <h3>Why are these quantities required?</h3>
-  <p>The quantities are planned for one acre:</p>
-  <ul>
-   <li><b>25 soil moisture sensors:</b> The acre is divided into 25 monitoring points, so soil moisture can be checked in different parts of the field.</li>
-   <li><b>5 sap flow sensors:</b> These monitor selected plants to understand their water requirements.</li>
-   <li><b>5 solar tracking mechanisms:</b> These are intended to improve solar energy collection at different points.</li>
-   <li><b>1 central controller:</b> Collects information from the sensors and coordinates the system.</li>
-   <li><b>1 pump system:</b> Supplies water when irrigation is required.</li>
-  </ul>
- </div>
- <p class="price-caveat reveal">These are target estimates for the proposed one-acre configuration, not confirmed supplier quotations. Final costs may vary with component specifications, field conditions, taxes and installation requirements.</p>
-</div></section>
-
-<section class="funding" id="funding"><div class="wrap">
- <div class="section-head reveal"><div class="kicker">07 / Investment opportunity</div><h2>Help take UTKARSH from pilot to scale.</h2><p>We are seeking investment to strengthen the product, validate it in real farm conditions and prepare for wider deployment.</p></div>
- <div class="funding-panel reveal">
-  <div><div class="funding-kicker">Proposed investment terms</div><h3>Build the next generation of plant-informed irrigation.</h3><p>The proposed funding will support product refinement, field pilots, manufacturing readiness and customer validation. The equity offer is a fundraising proposal for the competition, subject to due diligence and final agreement.</p></div>
-  <div class="funding-ask"><div class="amount">₹10,00,000</div><div class="caption">Investment sought</div><div class="equity">20% equity</div><div class="caption">Proposed ownership offered to the investor</div></div>
- </div>
- <div class="valuation-grid reveal">
-  <div class="valuation-item"><span>Pre-money valuation</span><strong>₹40,00,000</strong></div>
-  <div class="valuation-item"><span>Post-money valuation</span><strong>₹50,00,000</strong></div>
-  <div class="valuation-item"><span>Investor ownership</span><strong>20%</strong></div>
- </div>
- <p class="funding-note reveal">Valuation calculation assumes ₹10 lakh is invested for 20% ownership: post-money valuation = ₹10 lakh ÷ 20% = ₹50 lakh; pre-money valuation = ₹50 lakh − ₹10 lakh = ₹40 lakh. These are proposed fundraising terms, not an independently established business valuation.</p>
-</div></section>
-<section id="impact"><div class="wrap">
- <div class="section-head reveal"><div class="kicker">08 / Purpose & impact</div><h2>Innovation with a wider purpose.</h2><p>UTKARSH aims to support more informed irrigation decisions and sustainable technology adoption.</p></div>
- <div class="impact-grid">
-  <article class="sdg reveal"><div class="sdg-no">SDG 02</div><h3>Zero Hunger</h3><p>Support better crop productivity and food security through plant-informed irrigation.</p></article>
-  <article class="sdg reveal"><div class="sdg-no">SDG 07</div><h3>Affordable & Clean Energy</h3><p>Use solar-powered technology to reduce dependence on conventional grid electricity.</p></article>
-  <article class="sdg reveal"><div class="sdg-no">SDG 09</div><h3>Industry, Innovation & Infrastructure</h3><p>Explore accessible agri-tech innovation through sensing, automation and field validation.</p></article>
- </div>
-</div></section>
-<section class="cta" id="connect"><div class="wrap cta-box">
- <div class="reveal"><div class="eyebrow">08 / The next step</div><h2>Let's help smarter<br>agriculture take root.</h2><p>We are seeking expert mentorship, agricultural guidance, financial support and testing opportunities to refine our prototype, improve its accuracy and make it more affordable.</p></div>
- <div class="reveal"><a class="btn light" href="mailto:?subject=UTKARSH%20%E2%80%94%20Team%20MindForge">Discuss a partnership ↗</a><p style="font-size:10px;max-width:250px">Team MindForge<br>Rukmini Devi Public School · Delhi, India</p></div>
-</div></section>
-</main>
-<footer class="footer"><div class="wrap footer-inner"><div><strong>UTKARSH</strong> &nbsp;·&nbsp; POWERING SMARTER AGRICULTURE</div><div>Team MindForge · Rukmini Devi Public School</div><div>When plants thrive, farmers thrive.</div></div></footer>
+html,body,#map{margin:0;height:100%;font:13px system-ui,sans-serif}
+.p{position:absolute;background:rgba(14,19,30,.86);color:#e8ecf3;border-radius:12px;z-index:2;backdrop-filter:blur(6px);box-shadow:0 4px 18px rgba(0,0,0,.3)}
+#hud{left:10px;top:10px;width:248px;padding:10px 12px;max-height:calc(100% - 96px);overflow:auto;box-sizing:border-box}
+#hd{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}#hd i{font-style:normal;color:#8b95a7}
+#av{font-size:30px;font-weight:700;line-height:1}#ac{font-weight:600;flex:1}
+.t{font-size:10px;letter-spacing:.08em;color:#8b95a7;margin-bottom:2px}
+details{border-top:1px solid #2a354b;margin-top:8px;padding-top:6px;line-height:1.4}summary{cursor:pointer;color:#aab4c6;font-weight:600;list-style:none}
+summary::before{content:"▸ "}details[open] summary::before{content:"▾ "}details>div,details>label{margin-top:4px}
+small{color:#8b95a7;display:block;margin-top:6px;line-height:1.4}small:empty{display:none}
+.row{display:flex;gap:8px;align-items:center;margin:5px 0;cursor:pointer;user-select:none}.row.off{opacity:.35}
+.row b{width:10px;height:10px;border-radius:50%}.row span{flex:1}.row em{font-style:normal;color:#8b95a7}
+.bt{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+button,#fk{font:inherit;background:#222c3f;color:#e8ecf3;border:1px solid #34425c;border-radius:8px;padding:3px 8px}button{cursor:pointer}
+button.a{background:#3b6cff;border-color:#3b6cff}#fk{width:100%;box-sizing:border-box;margin-top:6px}
+button:focus-visible,#fk:focus-visible,summary:focus-visible{outline:2px solid #fff}
+#card{right:10px;top:116px;width:230px;padding:10px 12px;display:none;line-height:1.4}#card button{margin-top:6px}
+#tl{left:50%;transform:translateX(-50%);bottom:10px;width:min(540px,calc(100% - 20px));padding:6px 10px;display:flex;align-items:center;gap:10px;box-sizing:border-box}
+#mid{flex:1;min-width:0}#cv{width:100%;height:30px;display:block;cursor:pointer}#sl{width:100%;margin:2px 0 0}
+#tm{font-size:12px;text-align:right;min-width:92px;line-height:1.25}
+#eye{right:52px;top:10px;padding:5px 10px;border:0;cursor:pointer;font:inherit;color:#e8ecf3}
+body.hid .p:not(#eye){display:none!important}
+#map{position:absolute;inset:0;height:auto}
+#hud{left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top))}#tl{bottom:max(10px,env(safe-area-inset-bottom))}
+#hud,#card{overscroll-behavior:contain}
+@media(min-width:1500px){body{font-size:14px}#hud{width:280px}#tl{width:min(620px,calc(100% - 20px))}}
+@media(min-width:701px) and (max-width:1000px){#hud{width:226px}#card{width:210px}}
+@media(min-width:701px) and (min-height:521px){#hud.shut #bd{display:none}}
+@media(max-width:700px),(max-height:520px){#hud:not(.open) #bd{display:none}#hud{max-height:calc(100% - 76px)}#card{max-height:34%;overflow:auto}#cv{height:22px}#tl{padding:5px 8px;gap:8px}}
+@media(max-width:700px){#hud{width:auto;right:calc(104px + env(safe-area-inset-right))}#card{top:auto;bottom:calc(66px + env(safe-area-inset-bottom));left:10px;right:10px;width:auto}#tm{min-width:64px;font-size:11px}#av{font-size:26px}.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right{margin-bottom:56px}}
+@media(max-height:520px) and (min-width:701px){#hud{width:210px}}
+@media(pointer:coarse){button,summary{min-height:34px}button{padding:6px 12px}summary{display:flex;align-items:center}.row{min-height:34px}#fk{font-size:16px}#sl{height:28px}#eye{padding:9px 12px}}
+</style></head><body><div id="map"></div>
+<div id="hud" class="p"><div class="t">DELHI AIR · LIVE 3D TWIN</div>
+<div id="hd" onclick="hud.classList.toggle(matchMedia('(max-width:700px),(max-height:520px)').matches?'open':'shut')"><span id="av">–</span><span id="ac"></span><i>⇅</i></div>
+<div id="bd"><details open><summary>Air &amp; weather</summary><div id="cig"></div><div id="adv"></div><div id="wx"></div><div id="fl"></div></details>
+<details><summary>Map &amp; places</summary><div class="bt" id="vw"></div><div class="bt" id="ps"></div><label><input type="checkbox" id="orb"> Slow orbit</label></details>
+<details><summary>Traffic</summary><div id="tr"></div></details>
+<details><summary>Pollution sources</summary><div id="rows"></div></details>
+<details><summary>Data &amp; settings</summary><input id="fk" placeholder="NASA FIRMS key for real fires (optional)"><small id="st">Loading…</small></details>
+<small id="er" style="color:#ff8a8a"></small></div></div>
+<div id="card" class="p"><div id="si"></div><button id="fo" hidden>Follow</button></div>
+<button id="eye" class="p" title="Hide or show panels (H)" onclick="this.textContent=document.body.classList.toggle('hid')?'Show UI':'Hide UI'">Hide UI</button>
+<div id="tl" class="p"><button id="pl">Play</button><div id="mid"><canvas id="cv"></canvas><input type="range" id="sl" min="0" max="71" value="0"></div><span id="tm"></span></div>
+<script>addEventListener("resize",()=>{try{if(H)spark()}catch(e){}});addEventListener("keydown",e=>{if(e.key=="h"&&e.target.tagName!="INPUT")eye.click()})</script>
 <script>
-const menu=document.getElementById('menu'),links=document.getElementById('navlinks');
-menu.addEventListener('click',()=>links.classList.toggle('open'));
-links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-</script>
-</body>
-</html>
+const FIRMS_KEY=""; // or paste your key in the box on screen
+const T={veh:["Vehicles","#ff9f43",21],stub:["Stubble burning","#ff4d4d",17],ind:["Industries","#b07cff",12],pow:["Power plants","#4dd2ff",8],dust:["Dust","#e6d27a",7]};
+const SRC=[["veh",77.24,28.63,"ITO junction"],["veh",77.315,28.647,"Anand Vihar ISBT"],["veh",77.23,28.668,"Kashmere Gate"],["veh",77.16,28.59,"Dhaula Kuan"],["veh",77.26,28.57,"Ashram Chowk"],["veh",77.07,28.5,"NH-48 / Gurugram border"],
+["ind",77.04,28.8,"Bawana industrial area"],["ind",77.09,28.84,"Narela"],["ind",77.27,28.54,"Okhla"],["ind",77.02,28.68,"Mundka"],["ind",77.12,28.63,"Mayapuri"],
+["pow",77.05,28.79,"Bawana gas plant"],["pow",77.255,28.625,"Pragati / IP station"],["pow",77.6,28.6,"Dadri NTPC (UP)"],
+["dust",77.04,28.59,"Dwarka construction"],["dust",76.98,28.61,"Najafgarh"],["dust",77.12,28.72,"Rohini"],["dust",77.25,28.48,"Badarpur road"]];
+const STUB=[[76.55,29.05],[76.7,29.15],[76.85,29.0],[76.95,29.12],[76.4,29.3],[76.6,29.35]];
+const cats=[[50,"Good","#3cc86e","Air is fine for everyone."],[100,"Moderate","#f0dc46","Unusually sensitive people should limit long outdoor effort."],[150,"Unhealthy (sensitive)","#ff9632","Children, elderly and asthma patients: cut outdoor exertion."],[200,"Unhealthy","#eb3c3c","Everyone: avoid long outdoor exercise; wear an N95 outside."],[300,"Very unhealthy","#9632aa","Stay indoors, run a purifier, N95 for any trip out."],[999,"Hazardous","#6e1428","Health emergency: stay indoors with filtered air."]];
+const N=7,X0=76.85,Y0=28.42,S=.075,G=[];for(let j=0;j<N;j++)for(let i=0;i<N;i++)G.push([X0+i*S,Y0+j*S]);
+let fires=STUB.slice(),wind={sp:8,to:135},on={veh:1,stub:1,ind:1,pow:1,dust:1},H=null,W=null,ix=0,nowIx=0,timer=0;
+const FK=()=>{try{return FIRMS_KEY||localStorage.getItem("fk")||""}catch(e){return FIRMS_KEY}};fk.value=FK();
+fk.onchange=()=>{try{localStorage.setItem("fk",fk.value.trim())}catch(e){}refresh()};
+addEventListener("error",e=>{er.textContent="Error: "+e.message});addEventListener("unhandledrejection",e=>{er.textContent="Error: "+(e.reason&&e.reason.message||e.reason)});
+if(typeof maplibregl==="undefined"){st.textContent="";er.textContent="Map library did not load. Open this file in a normal browser tab (Chrome, Edge or Firefox) with internet on, not in a preview pane.";throw new Error("maplibre missing")}
+const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/liberty",center:[77.21,28.63],zoom:innerWidth<700?9.9:10.6,pitch:65,maxPitch:85,bearing:-15,maxBounds:[[75.9,27.9],[78.3,29.7]],antialias:true});
+map.addControl(new maplibregl.NavigationControl());
+map.on("error",e=>{er.textContent="Map error: "+((e.error&&e.error.message)||"see console (F12)")});
+const fc=f=>({type:"FeatureCollection",features:f});
+const pt=(lo,la,p)=>({type:"Feature",geometry:{type:"Point",coordinates:[lo,la]},properties:p||{}});
+const avg=(a,i)=>{let s=0,n=0;a.forEach(x=>{if(x[i]!=null){s+=x[i];n++}});return n?s/n:0};
+const colMatch=["match",["get","type"],...Object.keys(T).flatMap(k=>[k,T[k][1]]),"#fff"];
+map.on("load",()=>{
+ if(!map.getStyle().layers.some(l=>l.type==="fill-extrusion")){const s=Object.keys(map.getStyle().sources)[0];
+  map.addLayer({id:"b3d",source:s,"source-layer":"building",type:"fill-extrusion",minzoom:13,paint:{"fill-extrusion-color":"#aab","fill-extrusion-height":["coalesce",["get","render_height"],8],"fill-extrusion-base":["coalesce",["get","render_min_height"],0],"fill-extrusion-opacity":.7}})}
+ map.addSource("dem",{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:14,attribution:"Terrain © Mapzen / AWS"});
+ const sy=map.getStyle().layers.find(l=>l.type==="symbol");
+ map.addLayer({id:"hill",type:"hillshade",source:"dem",paint:{"hillshade-exaggeration":.45,"hillshade-shadow-color":"#3a4358"}},sy&&sy.id);
+ map.setTerrain({source:"dem",exaggeration:2});
+ map.getStyle().layers.filter(l=>l.type==="fill-extrusion").forEach(l=>{map.setPaintProperty(l.id,"fill-extrusion-color",["interpolate",["linear"],["coalesce",["get","render_height"],8],0,"#d5dbe8",40,"#a3b3d4",150,"#6f86bb"]);map.setPaintProperty(l.id,"fill-extrusion-opacity",.88)});
+ map.setLight({anchor:"viewport",position:[1.4,210,55],intensity:.45,color:"#fff"});
+ ["aq","tw","src","smoke"].forEach(i=>map.addSource(i,{type:"geojson",data:fc([])}));
+ map.addLayer({id:"heat",type:"heatmap",source:"aq",paint:{"heatmap-weight":["interpolate",["linear"],["get","pm"],0,0,60,.3,150,.7,300,1],"heatmap-radius":["interpolate",["linear"],["zoom"],8,60,12,200],"heatmap-intensity":1.2,"heatmap-opacity":.65,
+  "heatmap-color":["interpolate",["linear"],["heatmap-density"],0,"rgba(0,0,0,0)",.15,"#3cc86e",.35,"#f0dc46",.55,"#ff9632",.75,"#eb3c3c",.9,"#9632aa",1,"#6e1428"]}});
+ map.addLayer({id:"tw",type:"fill-extrusion",source:"tw",layout:{visibility:"none"},paint:{"fill-extrusion-height":["*",["get","pm"],22],"fill-extrusion-base":0,"fill-extrusion-opacity":.62,
+  "fill-extrusion-color":["interpolate",["linear"],["get","pm"],0,"#3cc86e",35,"#f0dc46",75,"#ff9632",150,"#eb3c3c",250,"#9632aa",400,"#6e1428"]}});
+ map.addLayer({id:"smoke",type:"circle",source:"smoke",paint:{"circle-radius":["interpolate",["linear"],["zoom"],8,3,13,14],"circle-color":colMatch,"circle-opacity":["get","o"],"circle-blur":1}});
+ map.addLayer({id:"src",type:"circle",source:"src",paint:{"circle-radius":["+",6,["*",["get","share"],.35]],"circle-color":colMatch,"circle-stroke-color":"#fff","circle-stroke-width":1.5,"circle-opacity":.9}});
+ map.on("mousemove","src",()=>{map.getCanvas().style.cursor="pointer"});
+ map.on("click","src",e=>{const p=e.features[0].properties;new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`<b>${p.name}</b><br>${T[p.type][0]} · ~${T[p.type][2]}% of Delhi PM2.5 (illustrative)`).addTo(map)});
+ map.getSource("src").setData(fc(SRC.map(s=>pt(s[1],s[2],{type:s[0],name:s[3],share:T[s[0]][2]}))));
+ applyFilter();refresh();setInterval(refresh,600000);requestAnimationFrame(loop);initTraffic();
+});
+function applyFilter(){const a=Object.keys(on).filter(k=>on[k]),f=["in",["get","type"],["literal",a]];["src","smoke"].forEach(l=>map.setFilter(l,f))}
+Object.keys(T).forEach(k=>{const d=document.createElement("div");d.className="row";d.innerHTML=`<b style="background:${T[k][1]}"></b><span>${T[k][0]}</span><em>${T[k][2]}%</em>`;
+ d.onclick=()=>{on[k]^=1;d.classList.toggle("off",!on[k]);applyFilter()};rows.appendChild(d)});
+// view modes, fly-to presets
+[["Heat",1,0],["Towers",0,1],["Both",1,1]].forEach((m,i)=>{const b=document.createElement("button");b.textContent=m[0];if(!i)b.className="a";
+ b.onclick=()=>{[...vw.children].forEach(c=>c.className="");b.className="a";map.setLayoutProperty("heat","visibility",m[1]?"visible":"none");map.setLayoutProperty("tw","visibility",m[2]?"visible":"none")};vw.appendChild(b)});
+[["Delhi",77.21,28.63,10.2],["India Gate",77.2295,28.6129,15.4],["Red Fort",77.241,28.6562,15.4],["Anand Vihar",77.315,28.647,13],["Bawana",77.04,28.8,12.5],["Okhla",77.27,28.54,13],["Dwarka",77.04,28.59,13]].forEach(p=>{const b=document.createElement("button");b.textContent=p[0];
+ b.onclick=()=>map.flyTo({center:[p[1],p[2]],zoom:p[3],pitch:62,bearing:-20,duration:2500});ps.appendChild(b)});
+let d3=1;const tb=document.createElement("button");tb.textContent="3D on";tb.className="a";
+tb.onclick=()=>{d3^=1;tb.className=d3?"a":"";tb.textContent=d3?"3D on":"3D off";map.setTerrain(d3?{source:"dem",exaggeration:2}:null);map.easeTo({pitch:d3?65:0,bearing:d3?-15:0,duration:1200})};vw.appendChild(tb);
+// 3D pollution towers: bilinear upsample of the 7x7 grid to 24x24 columns
+function towers(v){const M=24,d=S*(N-1)/M,f=[];
+ for(let a=0;a<M;a++)for(let b=0;b<M;b++){const u=(b+.5)/M*(N-1),w=(a+.5)/M*(N-1),i0=Math.min(N-2,u|0),j0=Math.min(N-2,w|0),fu=u-i0,fw=w-j0,
+  p=(v[j0*N+i0]*(1-fu)+v[j0*N+i0+1]*fu)*(1-fw)+(v[(j0+1)*N+i0]*(1-fu)+v[(j0+1)*N+i0+1]*fu)*fw,x=X0+b*d,y=Y0+a*d,e=d*.1;
+  f.push({type:"Feature",properties:{pm:p},geometry:{type:"Polygon",coordinates:[[[x+e,y+e],[x+d-e,y+e],[x+d-e,y+d-e],[x+e,y+d-e],[x+e,y+e]]]}})}
+ return fc(f)}
+function show(i){ix=i;if(!H)return;const v=H.pm.map(a=>a[i]||0);
+ map.getSource("aq").setData(fc(G.map((g,k)=>pt(g[0],g[1],{pm:v[k]}))));map.getSource("tw").setData(towers(v));
+ const aqi=Math.round(avg(H.aq,i)),pm=avg(H.pm,i),c=cats.find(c=>aqi<=c[0]);
+ av.textContent=aqi;ac.textContent=c[1];ac.style.color=c[2];adv.textContent=c[3];cig.innerHTML=`PM2.5 ${pm.toFixed(0)} µg/m³ ≈ <b>${(pm/22).toFixed(1)}</b> cigarettes/day`;
+ if(W){wind={sp:W.wind_speed_10m[i]||0,to:(W.wind_direction_10m[i]+180)%360};wx.innerHTML=`Wind ${Math.round(wind.sp)} km/h → ${Math.round(wind.to)}° · ${Math.round(W.temperature_2m[i])}°C · RH ${W.relative_humidity_2m[i]}%`}
+ const m=fires.reduce((s,f)=>[s[0]+f[0]/fires.length,s[1]+f[1]/fires.length],[0,0]),dx=(77.21-m[0])*97.7,dy=(28.63-m[1])*111,km=Math.hypot(dx,dy),br=(Math.atan2(dx,dy)*180/Math.PI+360)%360,al=Math.cos((wind.to-br)*Math.PI/180);
+ fl.innerHTML=al>.5?`Stubble plume aligned with Delhi (${Math.round(al*100)}%) · ~${Math.round(km/Math.max(wind.sp,1))} h transit`:"Wind is not carrying stubble smoke toward Delhi";
+ tm.textContent=H.t[i].replace("T"," ")+(i==nowIx?" · now":i<nowIx?" · past":" · forecast");sl.value=i;spark()}
+function spark(){const x=cv.getContext("2d"),w=cv.width=cv.clientWidth,h=cv.height=30,L=H.t.length,m=H.t.map((_,i)=>avg(H.pm,i)),mx=Math.max(...m,50);
+ x.clearRect(0,0,w,h);const nx=nowIx/(L-1)*w;x.fillStyle="rgba(255,255,255,.1)";x.fillRect(nx,0,w-nx,h);
+ x.beginPath();m.forEach((v,i)=>x[i?"lineTo":"moveTo"](i/(L-1)*w,h-v/mx*(h-6)-3));x.strokeStyle="#ff9f43";x.lineWidth=2;x.stroke();
+ x.fillStyle="#fff";x.fillRect(ix/(L-1)*w-1,0,2,h)}
+cv.onclick=e=>H&&show(Math.round(e.offsetX/cv.clientWidth*(H.t.length-1)));sl.oninput=()=>show(+sl.value);
+pl.onclick=()=>{if(timer){clearInterval(timer);timer=0;pl.textContent="Play"}else if(H){pl.textContent="Pause";timer=setInterval(()=>show((ix+1)%H.t.length),450)}};
+async function refresh(){const msg=[],q=`latitude=${G.map(g=>g[1].toFixed(3))}&longitude=${G.map(g=>g[0].toFixed(3))}`;
+ try{const r=await (await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?${q}&hourly=pm2_5,us_aqi&past_days=1&forecast_days=2&timezone=Asia%2FKolkata`)).json();
+  const a=Array.isArray(r)?r:[r];H={t:a[0].hourly.time,pm:a.map(o=>o.hourly.pm2_5),aq:a.map(o=>o.hourly.us_aqi)};
+  const n=new Date().toLocaleString("sv-SE",{timeZone:"Asia/Kolkata"}).slice(0,13).replace(" ","T");nowIx=Math.max(0,H.t.findIndex(t=>t.slice(0,13)==n));
+  sl.max=H.t.length-1;msg.push("AQI/PM2.5: Open-Meteo (CAMS model), 24 h past + 48 h forecast")}catch(e){msg.push("AQI feed failed")}
+ try{W=(await (await fetch("https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.21&hourly=wind_speed_10m,wind_direction_10m,temperature_2m,relative_humidity_2m&past_days=1&forecast_days=2&timezone=Asia%2FKolkata&wind_speed_unit=kmh")).json()).hourly;msg.push("Wind & weather: Open-Meteo")}catch(e){msg.push("Wind feed failed")}
+ const key=FK();
+ if(key){try{const t=await (await fetch(`https://firms.modaps.eosdis.nasa.gov/api/area/csv/${key}/VIIRS_SNPP_NRT/74,28,78,32/1`)).text();
+  const L=t.trim().split("\n"),h=L[0].split(","),iy=h.indexOf("latitude"),jx=h.indexOf("longitude");
+  fires=L.slice(1).map(l=>{const c=l.split(",");return[+c[jx],+c[iy]]}).slice(0,150);if(!fires.length)fires=STUB.slice();msg.push(`NASA FIRMS: ${fires.length} fires (24h)`)}catch(e){msg.push("FIRMS failed (check key)")}}
+ else msg.push("Fires: sample zones (add a FIRMS key for real hotspots)");
+ msg.push("Source shares: illustrative");st.innerHTML=msg.join("<br>");show(H?ix&&ix!=nowIx&&timer?ix:nowIx:0)}
+// ---- live traffic: simulated vehicles driving the real road geometry of the map tiles
+const CW={motorway:5,trunk:4,primary:4,secondary:3,tertiary:2,minor:1.3,service:.5},CK={motorway:70,trunk:55,primary:42,secondary:36,tertiary:30,minor:24,service:14},SIM=12,
+VT={car:["DL 8C",13,6,5,.5,1],bike:["DL 3S",6,2.4,4,.22,1.1],auto:["DL 1R",9,5,5,.12,.7],bus:["DL 1P",30,8,11,.07,.8],truck:["HR 55",26,8,10,.09,.75]},
+VCc={car:"#4dd2ff",bike:"#ff4d4d",auto:"#3cc86e",bus:"#ff9f43",truck:"#b07cff"},VC=["match",["get","k"],...Object.entries(VCc).flat(),"#fff"],
+KEY=q=>Math.round(q[0]*1e5)+","+Math.round(q[1]*1e5),A=()=>String.fromCharCode(65+Math.random()*26|0);
+let RL=[],C=[],ends=new Map(),dirty=1,selC=null,selR=-1,lsR=-2,fol=0,tf=1,lt=0,lr=0,lp=0;
+function initTraffic(){["rd","vp","vd"].forEach(i=>map.addSource(i,{type:"geojson",data:fc([])}));
+ map.addLayer({id:"rdl",type:"line",source:"rd",layout:{"line-cap":"round"},paint:{"line-color":["match",["get","cls"],"motorway","#ff9f43","trunk","#ffb86b","primary","#ffd27a","#6fa8ff"],"line-width":["interpolate",["linear"],["zoom"],9,1,13,2.5,17,8],"line-opacity":.4}},"smoke");
+ map.addLayer({id:"rdsel",type:"line",source:"rd",filter:["==",["get","id"],-1],paint:{"line-color":"#fff","line-width":["interpolate",["linear"],["zoom"],9,3,17,12],"line-opacity":.9}},"smoke");
+ map.addLayer({id:"cars3d",type:"fill-extrusion",source:"vp",minzoom:13.5,paint:{"fill-extrusion-height":["get","h"],"fill-extrusion-base":0,"fill-extrusion-opacity":.95,"fill-extrusion-color":["case",["==",["get","sel"],1],"#fff",VC]}});
+ map.addLayer({id:"cd",type:"circle",source:"vd",maxzoom:15.5,paint:{"circle-radius":["interpolate",["linear"],["zoom"],9,1.6,13,3,15,4],"circle-color":["case",["==",["get","sel"],1],"#fff",VC],"circle-stroke-width":["case",["==",["get","sel"],1],2,0],"circle-stroke-color":"#fff"}});
+ map.on("moveend",()=>{if(!fol)dirty=1});map.on("idle",()=>{if(dirty&&!fol){dirty=0;buildNet()}});
+ ["mousedown","touchstart","wheel"].forEach(ev=>map.on(ev,()=>{fol=0;fo.textContent="Follow"}));
+ fo.onclick=()=>{fol^=1;fo.textContent=fol?"Stop following":"Follow";if(fol)map.stop()};
+ map.on("click",e=>{const bb=[[e.point.x-8,e.point.y-8],[e.point.x+8,e.point.y+8]],cf=map.queryRenderedFeatures(bb,{layers:["cd","cars3d"]}),rf=map.queryRenderedFeatures(bb,{layers:["rdl"]});
+  fol=0;fo.textContent="Follow";selC=null;selR=-1;if(cf.length)selC=C[cf[0].properties.i]||null;else if(rf.length)selR=rf[0].properties.id;panel()});
+ requestAnimationFrame(cars)}
+function buildNet(){const z=map.getZoom(),cc=z<11.5?["motorway","trunk","primary"]:z<13?["motorway","trunk","primary","secondary","tertiary","minor"]:Object.keys(CW),seen=new Set();
+ RL=[];ends=new Map();selC=null;selR=-1;
+ map.querySourceFeatures(Object.keys(map.getStyle().sources)[0],{sourceLayer:"transportation",filter:["in",["get","class"],["literal",cc]]}).forEach(f=>{const g=f.geometry,ls=g.type=="LineString"?[g.coordinates]:g.type=="MultiLineString"?g.coordinates:[];
+  ls.forEach(p=>{if(p.length<2)return;const k=p[0]+"|"+p[p.length-1]+"|"+p.length;if(seen.has(k))return;seen.add(k);
+   const c=[0];for(let i=1;i<p.length;i++)c.push(c[i-1]+Math.hypot((p[i][0]-p[i-1][0])*97700,(p[i][1]-p[i-1][1])*111000));
+   if(c[c.length-1]<8)return;RL.push({p,c,len:c[c.length-1],cls:f.properties.class,name:f.properties.name||f.properties.ref||f.properties.class+" road"})})});
+ RL.forEach((l,i)=>{l.id=i;[[l.p[0],0],[l.p[l.p.length-1],1]].forEach(([q,e])=>{const k=KEY(q);(ends.get(k)||ends.set(k,[]).get(k)).push([i,e])})});
+ map.getSource("rd").setData(fc(RL.map(l=>({type:"Feature",geometry:{type:"LineString",coordinates:l.p},properties:{id:l.id,cls:l.cls,name:l.name}}))));
+ const b=map.getBounds().toArray(),vis=RL.filter(l=>l.p[0][0]>b[0][0]&&l.p[0][0]<b[1][0]&&l.p[0][1]>b[0][1]&&l.p[0][1]<b[1][1]),n=Math.min(innerWidth<700?320:650,80+vis.length*4);
+ const pick=a=>{let t=0;a.forEach(l=>t+=CW[l.cls]*l.len);let r=Math.random()*t;for(const l of a){r-=CW[l.cls]*l.len;if(r<=0)return l}return a[a.length-1]};
+ C=[];for(let i=0;RL.length&&i<n;i++){const l=pick(vis.length&&Math.random()<.8?vis:RL);let r=Math.random(),k="car";for(const t in VT){r-=VT[t][4];if(r<=0){k=t;break}}
+  C.push({id:i,k,plate:`${VT[k][0]} ${A()}${A()} ${1000+(Math.random()*9000|0)}`,l,d:Math.random()<.5?1:-1,s:Math.random()*l.len,v:CK[l.cls]*VT[k][5]*(.7+Math.random()*.5)/3.6})}}
+function pos(c){const l=c.l,s=Math.max(0,Math.min(l.len,c.s));let k=1;while(k<l.c.length-1&&l.c[k]<s)k++;const t=(s-l.c[k-1])/((l.c[k]-l.c[k-1])||1),a=l.p[k-1],b=l.p[k];
+ return{x:a[0]+(b[0]-a[0])*t,y:a[1]+(b[1]-a[1])*t,fx:(b[0]-a[0])*97700*c.d,fy:(b[1]-a[1])*111000*c.d}}
+function step(c,dt){c.s+=c.d*c.v*SIM*tf*dt;const l=c.l;if(c.s>=0&&c.s<=l.len)return;
+ const end=c.s>l.len,nx=(ends.get(KEY(end?l.p[l.p.length-1]:l.p[0]))||[]).filter(e=>e[0]!=l.id);
+ if(nx.length){const[i,e]=nx[Math.random()*nx.length|0];c.l=RL[i];c.d=e?-1:1;c.s=e?c.l.len:0}else{c.d=-c.d;c.s=end?l.len:0}}
+function panel(){const kmh=c=>Math.round(c.v*3.6*tf);
+ tr.innerHTML=RL.length?`${C.length} vehicles · ${RL.length} road segments · sim ×${SIM} · ${tf<.5?"rush-hour traffic":tf>1?"night free-flow":"normal traffic"}<small>Click any car or road. ${Object.keys(VCc).map(k=>`<span style="color:${VCc[k]}">●</span> ${k}`).join(" ")}</small>`:"Loading road network…";
+ if(selC){selR=selC.l.id;si.innerHTML=`<b>${selC.plate}</b> · ${selC.k} · ${kmh(selC)} km/h<br>on ${selC.l.name} (${selC.l.cls})`;fo.hidden=false}
+ else{fo.hidden=true;const l=RL[selR];si.innerHTML=l?`<b>${l.name}</b> · ${l.cls}<br>`+(C.filter(c=>c.l===l).slice(0,8).map(c=>`${c.plate} · ${c.k} · ${kmh(c)} km/h`).join("<br>")||"No vehicle on this road right now"):""}
+ card.style.display=selC||RL[selR]?"block":"none";if(lsR!=selR){lsR=selR;map.setFilter("rdsel",["==",["get","id"],selR])}}
+function cars(t){requestAnimationFrame(cars);const dt=Math.min((t-lt)/1e3,.1);lt=t;if(!C.length)return;
+ const hr=H?+H.t[ix].slice(11,13):12;tf=[8,9,10,17,18,19,20].includes(hr)?.45:hr<5?1.2:.8;C.forEach(c=>step(c,dt));
+ if(fol&&selC){const p=pos(selC);map.jumpTo({center:[p.x,p.y],bearing:Math.atan2(p.fx,p.fy)*180/Math.PI,pitch:74,zoom:17.3})}
+ if(t-lr<60)return;lr=t;const PL=[],D=[];
+ C.forEach(c=>{const p=pos(c),h=Math.hypot(p.fx,p.fy)||1,fx=p.fx/h,fy=p.fy/h,v=VT[c.k],a=v[1]/2,w=v[2]/2,sl=c===selC?1:0,q=(u,r)=>[p.x+(fx*u+fy*r)/97700,p.y+(fy*u-fx*r)/111000];
+  PL.push({type:"Feature",properties:{k:c.k,h:v[3]*(sl?1.5:1),sel:sl,i:c.id},geometry:{type:"Polygon",coordinates:[[q(a,w),q(a,-w),q(-a,-w),q(-a,w),q(a,w)]]}});D.push(pt(p.x,p.y,{k:c.k,sel:sl,i:c.id}))});
+ map.getSource("vp").setData(fc(PL));map.getSource("vd").setData(fc(D));if(t-lp>400){lp=t;panel()}}
+// smoke particles advected by the wind of the selected hour
+const em=()=>[...SRC.map(s=>[s[0],s[1],s[2]]),...fires.map(f=>["stub",f[0],f[1]])];
+let P=[],last=0;
+function loop(t){requestAnimationFrame(loop);if(orb.checked)map.setBearing(map.getBearing()+.05);if(t-last<60)return;const dt=(t-last)/1e3;last=t;
+ if(!P.length||P.n!==fires.length+SRC.length){P=[];P.n=fires.length+SRC.length;em().forEach(e=>{const k=e[0]=="stub"?2:14;for(let i=0;i<k;i++)P.push({e,a:Math.random()*30,r:Math.random()-.5,q:Math.random()-.5})})}
+ const rad=wind.to*Math.PI/180,v=wind.sp*300/3600;
+ map.getSource("smoke").setData(fc(P.map(p=>{p.a=(p.a+Math.min(dt,.2))%30;const d=v*p.a;
+  return pt(p.e[1]+(Math.sin(rad)*d+p.r*p.a*.15)/97.7,p.e[2]+(Math.cos(rad)*d+p.q*p.a*.15)/111,{type:p.e[0],o:.55*(1-p.a/30)})})))}
+</script></body></html>
